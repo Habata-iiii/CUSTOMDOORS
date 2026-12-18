@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171916">
+  <meta name="description" content="CUSTOM DOORS — обновление входных дверей, шумоизоляция, изготовление и установка дверей в Санкт-Петербурге. Бесплатный замер.">
+  <title>CUSTOM DOORS — двери с характером</title>
+  <style>
+    :root{--bg:#171916;--panel:#20231f;--cream:#eee9df;--muted:#aaa99f;--gold:#b9a17a;--line:#3a3d36}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none} button,input,textarea{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(23,25,22,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{font-size:20px;letter-spacing:.18em;font-weight:800}.logo span{color:var(--gold)}
+    .links{display:flex;gap:25px;color:#d4d0c7;font-size:13px}
+    .socials{display:flex;align-items:center;gap:10px}
+    .social-link{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);color:var(--cream);font-size:11px;font-weight:700;letter-spacing:.02em;transition:.2s}
+    .social-link:hover{border-color:var(--gold);color:var(--gold)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border:1px solid var(--gold);color:var(--cream);letter-spacing:.04em;font-size:12px;text-transform:uppercase;transition:.2s}
+    .nav-cta:hover,.btn:hover{background:var(--gold);color:#171916}
+    .hero{min-height:660px;display:flex;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:
+      radial-gradient(ellipse at 76% 42%,rgba(185,161,122,.18),transparent 34%),
+      linear-gradient(110deg,#171916 0%,#1c201b 54%,#25271f 100%)}
+    .hero:after{content:"";position:absolute;right:8%;top:9%;width:min(37vw,440px);height:82%;border:1px solid rgba(185,161,122,.45);background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(0,0,0,.28));box-shadow:inset 0 0 0 13px rgba(0,0,0,.12),inset 0 0 0 15px rgba(185,161,122,.18),30px 35px 80px #090a08;transform:perspective(900px) rotateY(-9deg)}
+    .hero:before{content:"";position:absolute;right:calc(8% + 30px);top:15%;height:70%;width:3px;background:rgba(185,161,122,.5);z-index:1}
+    .hero-content{position:relative;z-index:2;max-width:680px;padding:100px 0}
+    .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.22em;font-size:11px;margin-bottom:24px}
+    h1{font-size:clamp(42px,6.3vw,78px);line-height:1.02;letter-spacing:-.045em;margin:0 0 25px;font-weight:500}
+    h1 em{font-family:Georgia,serif;font-weight:400;color:var(--gold)}
+    .lead{font-size:17px;color:#c4c2b9;max-width:510px;margin:0 0 34px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}.btn.primary{background:var(--gold);color:#171916}.btn.secondary{border-color:#77766d}
+    .hero-note{margin-top:54px;color:#aaa99f;font-size:12px;letter-spacing:.08em}
+    section{padding:92px 0;border-bottom:1px solid var(--line)}
+    .section-top{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:38px}
+    .kicker{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.2em}
+    h2{font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:500;letter-spacing:-.035em;margin:12px 0 0}
+    .section-desc{max-width:400px;color:var(--muted);font-size:14px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .service{background:var(--panel);padding:28px;min-height:220px;border:1px solid var(--line);transition:.25s}
+    .service:hover{border-color:var(--gold);transform:translateY(-3px)}
+    .num{color:var(--gold);font:italic 22px Georgia,serif}
+    .service h3{font-size:20px;font-weight:500;margin:30px 0 10px}
+    .service p{color:var(--muted);font-size:13px;margin:0}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .feature-art{min-height:420px;position:relative;background:linear-gradient(145deg,#34372f,#1d201c 60%,#11130f);border:1px solid #4b4b40;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .feature-art:before{content:"";width:52%;height:82%;border:1px solid rgba(185,161,122,.7);box-shadow:inset 0 0 0 12px rgba(0,0,0,.2),inset 0 0 0 14px rgba(185,161,122,.18);background:linear-gradient(120deg,rgba(255,255,255,.08),transparent 45%,rgba(0,0,0,.25));}
+    .feature-art:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold);left:68%;top:51%;box-shadow:0 0 18px var(--gold)}
+    .feature-copy p{color:var(--muted);font-size:15px;margin:20px 0}
+    .checks{list-style:none;padding:0;margin:28px 0}.checks li{padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.checks li:before{content:"—";color:var(--gold);margin-right:12px}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .project{min-height:300px;background:linear-gradient(145deg,#383b32,#1d201c);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:end;padding:24px;position:relative;overflow:hidden}
+    .project:nth-child(2){background:linear-gradient(145deg,#51483a,#22231e)}
+    .project:nth-child(3){background:linear-gradient(145deg,#333a3b,#191d1c)}
+    .project:before{content:"";position:absolute;inset:20px 25% 75px;border:1px solid rgba(185,161,122,.42);box-shadow:inset 0 0 0 8px rgba(0,0,0,.14)}
+    .project small{color:var(--gold);text-transform:uppercase;letter-spacing:.15em;font-size:10px;position:relative}
+    .project h3{font-size:19px;font-weight:500;margin:7px 0 0;position:relative}
+    .project-note{color:var(--muted);font-size:12px;margin-top:16px}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .step{border-top:1px solid var(--gold);padding-top:18px}.step b{font:italic 25px Georgia,serif;color:var(--gold)}.step h3{font-size:17px;font-weight:500;margin:15px 0 8px}.step p{font-size:13px;color:var(--muted);margin:0}
+    .contact{background:#20231f}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+    .contact-info p{color:var(--muted);max-width:360px}
+    .phone{font-size:clamp(24px,3vw,34px);display:inline-block;margin:18px 0;color:var(--gold)}
+    form{display:grid;gap:12px}
+    input,textarea{width:100%;padding:15px 16px;color:var(--cream);background:#171916;border:1px solid var(--line);outline:none}
+    input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:110px;resize:vertical}
+    form button{cursor:pointer;background:var(--gold);border:0;padding:16px;text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:#171916}
+    .fine{font-size:11px;color:#898a80}
+    footer{padding:28px 0;color:#898a80;font-size:12px}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:800px){.links{display:none}.hero{min-height:600px}.hero:after{right:-8%;width:55%;opacity:.5}.hero-content{padding:85px 0}.services,.projects{grid-template-columns:1fr 1fr}.split,.contact-grid{grid-template-columns:1fr;gap:35px}.steps{grid-template-columns:1fr 1fr}.section-top{display:block}.section-desc{margin-top:18px}}
+    @media(max-width:520px){.wrap{width:min(100% - 30px,1160px)}.nav{height:66px}.nav-cta{padding:10px 12px;font-size:10px}.hero{min-height:620px}.hero:after{right:-28%;width:75%;height:68%;top:18%}.lead{font-size:15px}.services,.projects,.steps{grid-template-columns:1fr}section{padding:68px 0}.service{min-height:180px}.feature-art{min-height:330px}.contact-grid{gap:24px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">CUSTOM <span>DOORS</span></a>
+    <nav class="links"><a href="#services">Услуги</a><a href="#upgrade">Апгрейд</a><a href="#projects">Работы</a><a href="#contacts">Контакты</a></nav>
+    <div class="socials" aria-label="Социальные сети">
+      <a class="social-link" href="https://t.me/customdoors_spb" target="_blank" rel="noopener" aria-label="Telegram">TG</a>
+      <a class="social-link" href="https://www.instagram.com/customdoors_spb/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+    </div>
+    <a class="nav-cta" href="#contacts">Бесплатный замер</a>
+  </div>
+</header>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="eyebrow">Санкт-Петербург · Дверные решения</div>
+        <h1>Двери, которые<br><em>задают характер</em></h1>
+        <p class="lead">Обновляем входные двери, создаём тишину и продумываем детали. От аккуратного апгрейда до комплексного дверного решения.</p>
+        <div class="actions"><a class="btn primary" href="#contacts">Вызвать замерщика</a><a class="btn secondary" href="#projects">Смотреть работы</a></div>
+        <div class="hero-note">ДИЗАЙН · КАЧЕСТВО · МОНТАЖ ПОД КОНТРОЛЕМ</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-top"><div><div class="kicker">Что мы делаем</div><h2>Дверные решения<br>под вашу задачу</h2></div><p class="section-desc">Подбираем материалы, фурнитуру и конструкцию под интерьер, бюджет и требования к комфорту.</p></div>
+      <div class="services">
+        <article class="service"><div class="num">01</div><h3>Апгрейд входных дверей</h3><p>Новые МДФ-панели, зеркала, наличники, фурнитура и обновление внешнего вида существующей двери.</p></article>
+        <article class="service"><div class="num">02</div><h3>Шумоизоляция</h3><p>Работа с уплотнителями, заполнением полотна и примыканиями для снижения бытового шума.</p></article>
+        <article class="service"><div class="num">03</div><h3>Входные двери</h3><p>Подбор комплектации, замков, отделки и конструктивных решений от практичных до премиальных.</p></article>
+        <article class="service"><div class="num">04</div><h3>Межкомнатные двери</h3><p>Современные решения для интерьера, включая скрытый монтаж и актуальные покрытия.</p></article>
+        <article class="service"><div class="num">05</div><h3>Перегородки и панели</h3><p>Раздвижные перегородки, стеновые панели и зеркальные элементы в едином стиле.</p></article>
+        <article class="service"><div class="num">06</div><h3>Замки и фурнитура</h3><p>Биометрические решения, цилиндры, ручки, броненакладки и профессиональная установка.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="upgrade">
+    <div class="wrap split">
+      <div class="feature-art" aria-label="Стилизованная иллюстрация входной двери"></div>
+      <div class="feature-copy"><div class="kicker">Вторая жизнь вашей двери</div><h2>Не всегда нужна новая дверь</h2><p>Иногда достаточно грамотно обновить существующую конструкцию: заменить панели, добавить зеркало, установить новую фурнитуру и улучшить прилегание полотна.</p>
+        <ul class="checks"><li>Подбор отделки под интерьер</li><li>МДФ, эмаль, плёнка и зеркальные решения</li><li>Замена замков и декоративных элементов</li><li>Регулировка и обновление уплотнителей</li></ul>
+        <a class="btn primary" href="#contacts">Обсудить апгрейд</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-top"><div><div class="kicker">Портфолио</div><h2>Работы CUSTOM DOORS</h2></div><p class="section-desc">Здесь будут ваши реальные проекты: фотографии до и после, детали отделки и готовые решения.</p></div>
+      <div class="projects">
+        <article class="project"><small>Апгрейд</small><h3>Зеркальная панель</h3></article>
+        <article class="project"><small>Премиум</small><h3>Графит и натуральные фактуры</h3></article>
+        <article class="project"><small>Комфорт</small><h3>Шумоизоляция двери</h3></article>
+      </div>
+      <p class="project-note">Перед публикацией замените эти демонстрационные карточки фотографиями выполненных объектов.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-top"><div><div class="kicker">Понятный процесс</div><h2>От замера до монтажа</h2></div><p class="section-desc">Вы заранее понимаете состав работ, материалы, сроки и стоимость.</p></div>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Заявка</h3><p>Обсуждаем задачу и договариваемся о замере.</p></div>
+        <div class="step"><b>02</b><h3>Замер и подбор</h3><p>Снимаем размеры, показываем образцы и варианты.</p></div>
+        <div class="step"><b>03</b><h3>Расчёт и производство</h3><p>Согласовываем комплектацию, стоимость и сроки.</p></div>
+        <div class="step"><b>04</b><h3>Монтаж</h3><p>Устанавливаем, регулируем и сдаём готовую работу.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacts">
+    <div class="wrap contact-grid">
+      <div class="contact-info"><div class="kicker">Связаться с нами</div><h2>Начнём с бесплатного замера</h2><p>Расскажите, что хотите изменить. Поможем подобрать решение и подготовим расчёт.</p><a class="phone" href="tel:+79217777145">+7 (921) 777-71-45</a><p>Санкт-Петербург и ближайшие районы</p><div class="socials" style="margin-top:18px">
+        <a class="btn secondary" href="https://wa.me/79217777145" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn secondary" href="https://t.me/customdoors_spb" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn secondary" href="https://www.instagram.com/customdoors_spb/" target="_blank" rel="noopener">Instagram</a>
+      </div></div>
+      <form id="leadForm">
+        <input name="name" placeholder="Ваше имя" required>
+        <input name="phone" placeholder="Ваш телефон" required>
+        <textarea name="message" placeholder="Что нужно сделать? Например: обновить входную дверь, добавить зеркало, улучшить шумоизоляцию."></textarea>
+        <button type="submit">Отправить заявку в WhatsApp</button>
+        <div class="fine">Нажимая кнопку, вы откроете WhatsApp с подготовленным сообщением. Заявка отправится после вашего подтверждения.</div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-row"><div class="logo">CUSTOM <span>DOORS</span></div><div>Индивидуальное обновление входных дверей</div><div class="socials"><a href="https://t.me/customdoors_spb">Telegram</a><a href="https://www.instagram.com/customdoors_spb/">Instagram</a></div><div>© <span id="year"></span> CUSTOM DOORS</div></div></footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('leadForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = new FormData(this);
+    const message = `Здравствуйте! Меня зовут ${data.get('name')}. Телефон: ${data.get('phone')}. Задача: ${data.get('message') || 'Хочу узнать стоимость и записаться на замер.'}`;
+    window.open('https://wa.me/79217777145?text=' + encodeURIComponent(message), '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
